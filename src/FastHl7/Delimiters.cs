@@ -1,5 +1,3 @@
-using System.Diagnostics;
-
 namespace FastHl7;
 
 /// <summary>
@@ -26,6 +24,9 @@ public readonly struct Delimiters
         RepeatDelimiter = message[5];
         EscapeCharacter = message[6];
         SubComponentDelimiter = message[7];
+        TruncationCharacter = message.Length > 8 && message[8] != FieldDelimiter
+            ? message[8]
+            : null;
     }
     
     /// <summary>
@@ -52,6 +53,11 @@ public readonly struct Delimiters
     /// The field delimiter, typically '|'
     /// </summary>
     public char FieldDelimiter { get; }
+
+    /// <summary>
+    /// The truncation character, typically '#'.  Only valid in HL7 V2.8 or newer
+    /// </summary>
+    internal char? TruncationCharacter { get; }
 }
 
 /// <summary>

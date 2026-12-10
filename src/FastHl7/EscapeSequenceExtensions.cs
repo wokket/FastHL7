@@ -76,6 +76,7 @@ public static class EscapeSequenceExtensions
             if (sequenceEndIndex < 0) // no more escape chars found, take the rest of the string
             {
                 // We have an unterminated escape sequence which is against the spec, but we'll follow Postel's Law and just append the rest of the string
+                sb.Append(delimiters.EscapeCharacter);
                 sb.Append(buffer); // HL7V2 and Rust-Hl7 also just ignore this situation.... 
                 break; // we're done
             }
@@ -102,25 +103,36 @@ public static class EscapeSequenceExtensions
                 case ".br": // In the spec, let the runtime decide \r or \n or whathaveyou
                     sb.Append(Environment.NewLine);
                     break;
+                case "P" when delimiters.TruncationCharacter.HasValue:
+                    sb.Append(delimiters.TruncationCharacter);
+                    break;
 
                 default:
-
-                    switch (sequence[0])
+                    if (sequence.IsEmpty)
                     {
-                        case 'X':
-                            sb.Append(DecodeHexString(sequence[1..])); // decode hex string, skipping the 'X'
-                            break;
-                        case 'H' or 'N' or 'Z':
-                            // These are left alone, not changed
-                            sb.Append(delimiters.EscapeCharacter);
-                            sb.Append(sequence);
-                            sb.Append(delimiters.EscapeCharacter);
-                            break;
-                        default:
-                            sb.Append(sequence);
-                            break;
+                        sb.Append(delimiters.EscapeCharacter);
+                        sb.Append(delimiters.EscapeCharacter);
                     }
-
+                    else
+                    {
+                        switch (sequence[0])
+                        {
+                            case 'X':
+                                sb.Append(DecodeHexString(sequence[1..])); // decode hex string, skipping the 'X'
+                                break;
+                            case 'H' or 'N' or 'Z':
+                                // These are left alone, not changed
+                                sb.Append(delimiters.EscapeCharacter);
+                                sb.Append(sequence);
+                                sb.Append(delimiters.EscapeCharacter);
+                                break;
+                            default:
+                                sb.Append(delimiters.EscapeCharacter);
+                                sb.Append(sequence);
+                                sb.Append(delimiters.EscapeCharacter);
+                                break;
+                        }
+                    }
                     break;
             }
 
