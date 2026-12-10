@@ -31,6 +31,10 @@ To parse a fully featured message and query some data:
 As noted over there it's difficult to do a truly apples-apples comparisons of some features, but if you think a benchmark is unfair/misleading then 
 please submit a PR to make it better!
 
+## Conformance
+
+It's easy to be fast if you can be wrong.  FastHL7 has been [tested for conformance with the spec by @FrostByrne](https://frostbyrne.github.io/hl7v2-conformance/) with very good results compared to other libraries.
+
 ## Installation and Getting Started
 
 Pretty simple:
