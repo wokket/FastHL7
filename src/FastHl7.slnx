@@ -5,6 +5,7 @@
   <Folder Name="/SolutionItems/">
     <File Path="../AGENTS.md" />
     <File Path="../global.json" />
+    <File Path="../LICENCE" />
     <File Path="../readme.md" />
     <File Path=".editorconfig" />
     <File Path="CodeCoverage.runsettings" />
