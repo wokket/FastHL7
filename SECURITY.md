@@ -15,10 +15,9 @@ Security fixes are given priority and might be enough to cause a new version to 
 We encourage responsible disclosure of security vulnerabilities.
 If you find something suspicious, we encourage and appreciate your report!
 
-### Ways to report
 Please **DO NOT** raise security vulnerabilities as general issues/discussions or PRs.
 
-The preferred way is to use the "Report a vulnerability" button under the "Security" tab of the associated GitHub project.
+Use the "Report a vulnerability" button under the "Security" tab of the associated GitHub project (above if you're viewing this on github) or visit [https://github.com/wokket/FastHL7/security/advisories/new](https://github.com/wokket/FastHL7/security/advisories/new).
 This creates a private communication channel between the reporter and the maintainers.
 
 
