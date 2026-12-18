@@ -14,7 +14,7 @@ on:
   push:
     branches: [ "dev" ]
 
-permissions: read-all # Declare default permissions as read only.
+permissions: {}
 
 concurrency:
   group: ossf-${{ github.event.pull_request.number || github.ref }}
