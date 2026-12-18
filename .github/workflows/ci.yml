@@ -18,6 +18,7 @@ permissions: {}
 
 jobs:
   build:
+    name: "Build and Test"
     outputs:
       test-results-artifact-id: ${{ steps.upload-test-results.outputs.artifact-id }}
     permissions:
@@ -87,12 +88,13 @@ jobs:
         retention-days: 1
 
   publish-test-results:
+    name: "Publish test results"
     needs: build
     if: ${{ always() && needs.build.result != 'cancelled' && needs.build.outputs.test-results-artifact-id != '' 
         && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }} # Fork PR's don't get write permissions
     permissions:
       checks: write
-      pull-requests: write
+      pull-requests: write # Publish coverage results into PR
     runs-on: ubuntu-latest
 
     steps:
