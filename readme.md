@@ -1,6 +1,6 @@
 # Fast HL7 Library
 
-[![CI Build](https://github.com/wokket/FastHL7/actions/workflows/ci.yml/badge.svg)](https://github.com/wokket/FastHL7/actions/workflows/ci.yml) [![NuGet version (FastHl7)](https://img.shields.io/nuget/v/FastHl7.svg?style=flat-square)](https://www.nuget.org/packages/FastHl7/)
+[![CI Build](https://github.com/wokket/FastHL7/actions/workflows/ci.yml/badge.svg)](https://github.com/wokket/FastHL7/actions/workflows/ci.yml) [![NuGet version (FastHl7)](https://img.shields.io/nuget/v/FastHl7.svg?style=flat-square)](https://www.nuget.org/packages/FastHl7/) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/wokket/FastHL7/badge)](https://scorecard.dev/viewer/?uri=github.com/wokket/FastHL7)
 
 There are (at least) two other .Net HL7 libraries that are well known in the community:
 - [NHapi](https://github.com/nHapiNET/nHapi) is ridiculously fully featured, use it and love it if you want strongly typed spec compliant messages.
